@@ -4,6 +4,8 @@
 
 一句話定位：Mistral 5 Nano（NemoChonk 95B-A7B）能不能在本機當主力？這包把我們在 Mac oMLX 上的雙卷實測、紀律模板 A/B、速度探針與 Basalt 路線研究整理成可重現的文件。
 
+![封面：戴著聖誕小帽的巴丹鸚鵡](assets/cover.jpg)
+
 獨立聲明：本專案與 Mistral AI、NVIDIA、Basalt 專案無隸屬關係；模型權重不在本包內（授權見下）。部分內容由 AI 協助搜尋及編輯，不宣稱所有方法皆由我們發明。
 
 ## 為什麼有這個專案

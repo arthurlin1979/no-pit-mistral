@@ -4,6 +4,8 @@ Checked: 2026-12-22 | [中文版](README.md)
 
 One-line positioning: can Mistral 5 Nano (NemoChonk 95B-A7B) serve as a local workhorse? This package collects our Mac oMLX measurements — double test suites, a discipline-template A/B, speed probes, and Basalt route research — as reproducible documentation.
 
+![Cover: a cockatoo wearing a tiny Santa hat](assets/cover.jpg)
+
 Independence note: this project is not affiliated with Mistral AI, NVIDIA, or the Basalt project. Model weights are not included in this package (see Licensing). Some content was researched and edited with AI assistance; we do not claim every method was invented by us.
 
 ## Why this project exists
