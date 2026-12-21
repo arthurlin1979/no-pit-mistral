@@ -1,0 +1,27 @@
+--- v1/chat_template.orig.jinja	2026-12-22 03:48:23
++++ v1/chat_template.jinja	2026-12-22 03:48:23
+@@ -9,7 +9,13 @@
+ {%- if effort in ['none', 'minimal'] -%}
+     {%- set effort = 'low' -%}
+ {%- endif -%}
+-{%- set ns = namespace(first_user=true) -%}
++{%- set ns = namespace(first_user=true, has_system=false) -%}
++{%- for _m in messages -%}
++    {%- if _m['role'] == 'system' -%}{%- set ns.has_system = true -%}{%- endif -%}
++{%- endfor -%}
++{%- if not ns.has_system and tools is defined and tools -%}
++    {{- '[SYSTEM_PROMPT]\nTool-use rules:\n- Call exactly one tool per turn. After emitting a tool call, stop and wait for its result before continuing.\n- Copy every argument value verbatim from the user request or the previous tool result. Never rename keys, translate values, reformat numbers, or invent values that are not given.\n- Use only the tool names and argument names listed in [AVAILABLE_TOOLS]. Never invent tools or parameters.\n- Emit tool calls only in the native [TOOL_CALLS] format. Do not describe a tool call in prose, and do not output [THINK] blocks or any internal markers as plain assistant text.\n- If a required value is missing, ask the user instead of guessing.\n- When the available results are sufficient to answer, answer the user directly in final text and stop calling tools.\n[/SYSTEM_PROMPT]' -}}
++{%- endif -%}
+ {%- for message in messages -%}
+     {%- if message['role'] == 'system' -%}
+         {{- '[SYSTEM_PROMPT]' -}}
+@@ -22,6 +28,9 @@
+                 {%- endif -%}
+             {%- endfor -%}
+         {%- endif -%}
++        {%- if tools is defined and tools -%}
++            {{- '\n\nTool-use rules:\n- Call exactly one tool per turn. After emitting a tool call, stop and wait for its result before continuing.\n- Copy every argument value verbatim from the user request or the previous tool result. Never rename keys, translate values, reformat numbers, or invent values that are not given.\n- Use only the tool names and argument names listed in [AVAILABLE_TOOLS]. Never invent tools or parameters.\n- Emit tool calls only in the native [TOOL_CALLS] format. Do not describe a tool call in prose, and do not output [THINK] blocks or any internal markers as plain assistant text.\n- If a required value is missing, ask the user instead of guessing.\n- When the available results are sufficient to answer, answer the user directly in final text and stop calling tools.' -}}
++        {%- endif -%}
+         {{- '[/SYSTEM_PROMPT]' -}}
+     {%- elif message['role'] == 'user' -%}
+         {%- if ns.first_user -%}

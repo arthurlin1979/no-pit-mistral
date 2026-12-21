@@ -1,0 +1,13 @@
+no-pit-mistral — 本包修改與上游邊界（核對日期：2026-12-22）
+
+上游層次：
+1. Mistral 5 Nano Preview 原始權重與官方聊天格式（Mistral Ecosystem Open-Weight License）— 權重不入本包。
+2. dsif2012 Uncensored oQ4e 打包（消融權重＋其聊天模板）— 本包 v1 模板的起點。
+3. Basalt 官方包與引擎（jesdga95）— 僅引用其公開數據與待測計畫，未改其程式碼。
+
+本包的修改：
+- v1 紀律模板：在原生 Mistral 外殼內注入工具紀律規則（見 v1/v1_vs_native.diff 與 v1/RELEASE.md）。
+- 模型設定建議：512K context 對齊、MTP depth 3、SpecPrefill 關閉（見 QUICKSTART）。
+- 實測紀錄：Mac oMLX 雙卷結果、速度探針與失敗分類（見 catalogue/）。
+
+完整授權與來源見 LICENSE、THIRD_PARTY_NOTICES.md、SOURCES.md。
