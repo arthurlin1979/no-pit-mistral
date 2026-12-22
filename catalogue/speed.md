@@ -28,6 +28,17 @@
 
 Caveat（必讀）：模板版與重測的總時間受 prefix cache 污染（同題子集與 speed 標準 prompt 在同晚先後重跑），不可與原生冷跑直接比「加速比」；逐題中位數 tok/s 同樣偏高。冷啟動基準以原生首跑與探針為準。
 
+## Basalt 同場實測（5096, RTX 5090, samurai-hps 破解包, 2026-12-22）
+
+| 項目 | 原生模板 | ＋紀律模板（引擎 patch） |
+|---|---|---|
+| 簡單卷 v0.1（總時間／平均 tok/s） | 100/105，172.9 s，127.86 | 未跑（Mac 經驗預期持平 ±2） |
+| 困難卷 v1.3（總時間／平均 tok/s） | 70/100，178.0 s，98.99 | **86/100**，224.8 s，98.55 |
+| prefill 62K 探針（總時間） | 5.12 s | 5.10 s |
+| decode 1024 tokens 探針 | 4.29 s | 4.35 s |
+
+逐題中位數 tok/s：原生簡單 141.8、困難 139.3；模板後困難 119.8。Caveat：runner 平均 tok/s = completion ÷ 總時間（含 prefill），與探針 generation 速率口徑不同；模板只讓工具題 prompt 多約 170 tokens。
+
 ## 外部速度（非本機實測，僅供方向判讀）
 
 - Basalt 官方包（RTX 5090, basalt-bench, kv int8, 單請求）：decode MTP on 283（對話）／447（結構化）／268（散文）tok/s，MTP off 約 203；prefill 11,620 tok/s @16K、11,956 @64K。5090＋5060 Ti peer：302／435／302。

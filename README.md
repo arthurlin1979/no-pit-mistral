@@ -38,7 +38,9 @@
 | 簡單卷 v0.1（105 題） | 100 | 99 | 101 |
 | 困難卷 v1.3（100 題） | 71 | **89** | 90 |
 
-困難卷 ability 57/84 → 74/84、code 9/11 → 10/11；逐題對照翻盤 18、退步 0（單次口徑）。速度：冷 prefill 約 850 tok/s、decode 中位數約 57 tok/s——在這台 Mac 上慢於同機 Qwen（prefill 約 1,330 tok/s），Basalt＋RTX 5090 的官方數據則快 3–4 倍，細節見 `catalogue/speed.md`。
+困難卷 ability 57/84 → 74/84、code 9/11 → 10/11；逐題對照翻盤 18、退步 0（單次口徑）。速度：冷 prefill 約 850 tok/s、decode 中位數約 57 tok/s——在這台 Mac 上慢於同機 Qwen（prefill 約 1,330 tok/s）。
+
+Basalt 路線（5096, RTX 5090, samurai-hps 破解包, 2026-12-22 實測）：原生模板簡單 100、困難 70；同一紀律規則改以**引擎 renderer patch** 注入（pack 區段會被忽略，見 PITFALLS MS-011）後困難卷 **86/100**（翻盤 17、退步 1），速度與原生相同（prefill 62K 約 5.1 秒、decode 約 240 tok/s）。細節見 `catalogue/speed.md` 與 OB 報告 `2026-12-22-nano-basalt-100test.md`。
 
 對照組（同套考卷，見 no-pit-llm-test-100）：Qwen DQ8＋v9 簡單 104／困難 94（合併最佳）、Muse Ember 簡單 102／困難 71。
 

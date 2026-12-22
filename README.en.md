@@ -38,7 +38,9 @@ To be honest, Mistral 5 Nano is an awkward model: its official-chart intelligenc
 | Easy v0.1 (105 questions) | 100 | 99 | 101 |
 | Hard v1.3 (100 questions) | 71 | **89** | 90 |
 
-Hard-suite ability 57/84 → 74/84, code 9/11 → 10/11; per-question diff: 18 flips, 0 regressions (single-run). Speed: cold prefill ≈850 tok/s, decode median ≈57 tok/s — slower than Qwen on the same Mac (prefill ≈1,330 tok/s), while official Basalt + RTX 5090 numbers are 3–4× faster. See `catalogue/speed.md`.
+Hard-suite ability 57/84 → 74/84, code 9/11 → 10/11; per-question diff: 18 flips, 0 regressions (single-run). Speed: cold prefill ≈850 tok/s, decode median ≈57 tok/s — slower than Qwen on the same Mac (prefill ≈1,330 tok/s).
+
+Basalt route (5096, RTX 5090, samurai-hps uncensored pack, measured 2026-12-22): native template easy 100 / hard 70; with the same discipline rules injected via an **engine renderer patch** (pack template sections are ignored for mistral5 — see PITFALLS MS-011), hard suite **86/100** (17 flips, 1 regression), speeds unchanged (62K prefill ≈5.1 s, decode ≈240 tok/s). See `catalogue/speed.md` and the OB report `2026-12-22-nano-basalt-100test.md`.
 
 Reference (same suites, see no-pit-llm-test-100): Qwen DQ8+v9 easy 104 / hard 94 (merged best), Muse Ember easy 102 / hard 71.
 

@@ -13,6 +13,8 @@
 | MS-009 | 快取假象；本專案 | 重測總時間暴降就宣稱加速 | 重測會吃 prefix cache（speed 題與同題重跑最明顯）；驗：查 `cached_tokens` 與分開標冷／熱，總時間不可跨批次直接比 |
 | MS-010 | 模板注入範圍；本專案設計 | 以為規則注入會改變純文字行為 | v1 只在有 tools 的請求注入，純文字路徑與原生模板逐字相同；驗：三情境渲染測試（無 system＋tools、有 system＋tools、無 tools） |
 
+| MS-011 | Basalt 模板來源；本專案（5096 實測） | 以為在 `.basalt` pack 尾端追加 `tokenizer/chat_template.jinja` 區段就能換模板 | mistral5 的模板是引擎 renderer 硬編碼（`uses_template_source=False`），pack 區段被忽略（工具題 prompt 不變是驗證訊號）；要加規則只能 patch `serve/models/mistral5.py` 的 renderer 並在 system 區注入，先備份再改；驗：工具題 prompt_tokens 應增加約 170、純文字題不變（34 保持） |
+
 ## 使用這份表的限制
 
 - 來源層幫助選擇驗證方法，不表示每個條目都是上游缺陷。
