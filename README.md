@@ -1,6 +1,6 @@
 # no-pit-mistral：Mistral 5 Nano 在本機的實測、模板與避坑紀錄
 
-核對日期：2026-12-22｜[English](README.en.md)
+核對日期：2026-12-24｜[English](README.en.md)
 
 一句話定位：Mistral 5 Nano（NemoChonk 95B-A7B）能不能在本機當主力？這包把我們在 Mac oMLX 上的雙卷實測、紀律模板 A/B、速度探針與 Basalt 路線研究整理成可重現的文件。
 
@@ -16,6 +16,7 @@
 
 - [QUICKSTART.md](QUICKSTART.md)：Mac oMLX 載入、設定與跑測最小步驟。
 - [v1/RELEASE.md](v1/RELEASE.md)：紀律模板 v1 的由來、改法與 A/B 數字（中文自述）。
+- [reports/2026-12-24-nano-omlx-retest.md](reports/2026-12-24-nano-omlx-retest.md)：2026-12-24 oMLX 0.8.8 重測（困難卷 87/100）與判分映像事故。
 - [catalogue/speed.md](catalogue/speed.md)：速度總表（探針＋runner 實測，含快取 caveat）。
 - [PITFALLS.md](PITFALLS.md)：最容易誤判的地方速查（MS-001 起）。
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md)：照症狀找問題。
@@ -38,7 +39,7 @@
 | 簡單卷 v0.1（105 題） | 100 | 99 | 101 |
 | 困難卷 v1.3（100 題） | 71 | **89** | 90 |
 
-困難卷 ability 57/84 → 74/84、code 9/11 → 10/11；逐題對照翻盤 18、退步 0（單次口徑）。速度：冷 prefill 約 850 tok/s、decode 中位數約 57 tok/s——在這台 Mac 上慢於同機 Qwen（prefill 約 1,330 tok/s）。
+困難卷 ability 57/84 → 74/84、code 9/11 → 10/11；逐題對照翻盤 18、退步 0（單次口徑）。速度：冷 prefill 約 850 tok/s、decode 中位數約 57 tok/s——在這台 Mac 上慢於同機 Qwen（prefill 約 1,330 tok/s）；2026-12-24 以同模板於 oMLX 0.8.8 重測困難卷為 **87/100**（ability 72/84、code 10/11、speed 5/5），與 12-22 模板版 89 差 2 題屬單跑抖動，探針 prefill 15K/62K 升至 1,563/1,964 tok/s、decode 串流 96.5 tok/s（全卷牆鐘 771 秒與探針口徑不同，見 `catalogue/speed.md`）。
 
 Basalt 路線（5096, RTX 5090, samurai-hps 破解包, 2026-12-22 實測）：原生模板簡單 100、困難 70；同一紀律規則改以**引擎 renderer patch** 注入（pack 區段會被忽略，見 PITFALLS MS-011）後困難卷 **86/100**（翻盤 17、退步 1），速度與原生相同（prefill 62K 約 5.1 秒、decode 約 240 tok/s）。細節見 `catalogue/speed.md` 與 OB 報告 `2026-12-22-nano-basalt-100test.md`。
 
@@ -49,7 +50,7 @@ Basalt 路線（5096, RTX 5090, samurai-hps 破解包, 2026-12-22 實測）：�
 - Mac oMLX 路徑是新引擎路徑，prefill 慢於 Qwen 同機表現；不要把 M5 Ultra 或 Basalt 官方數字套用到 M3 Ultra。
 - 模板只注入於有 tools 的請求；純文字行為與原生相同。答案錯類失敗（知識／推理）模板無法修。
 - 單跑 pass@1 有 temp 抖動（約 ±2 題）；合併最佳帶樂觀偏差，正式能力以單次主跑為準。
-- Basalt 包實測未在本包範圍內（下載中，屬待測）；本包的 Basalt 數字來自官方包 README，屬外部來源。
+- Basalt 路線已於 2026-12-22 在 5096 實測入庫（見上方 Basalt 段落）；5096 上的 Nano 包已於 2026-12-24 備份至備份機後自 5096 刪除，需要時拷回即可。
 
 ## 使用這份表的限制
 
@@ -67,4 +68,4 @@ Basalt 路線（5096, RTX 5090, samurai-hps 破解包, 2026-12-22 實測）：�
 - 歷史數據是當時紀錄，未隨上游更新重跑；引用分數時請保留時點與條件。
 - 同系列：[no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38)（Qwen 模板工程）、[no-pit-llm-test-100](https://github.com/arthurlin1979/no-pit-llm-test-100)（考卷與判分）。
 
-最後更新：2026-12-22
+最後更新：2026-12-24

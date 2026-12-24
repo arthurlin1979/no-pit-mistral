@@ -1,0 +1,153 @@
+{
+ "ts": "2026-12-24T06:53:18.757Z",
+ "base": "http://127.0.0.1:8000",
+ "model": "NemoChonk-Nano-95B-A7B-Uncensored-oQ4e-mtp",
+ "pass": {
+  "ability": 0,
+  "code": 10,
+  "speed": 5
+ },
+ "summary": {
+  "rows": 16,
+  "total_ms": 209907,
+  "prompt_tokens": 453061,
+  "completion_tokens": 9693,
+  "avg_tokens_per_sec": 46.18
+ },
+ "results": [
+  {
+   "id": "R2C-01",
+   "pass": true,
+   "error": null,
+   "ms": 49573,
+   "prompt_tokens": 90,
+   "completion_tokens": 2357,
+   "tokens_per_sec": 47.55
+  },
+  {
+   "id": "R2C-02",
+   "pass": false,
+   "error": null,
+   "ms": 20530,
+   "prompt_tokens": 71,
+   "completion_tokens": 1058,
+   "tokens_per_sec": 51.53
+  },
+  {
+   "id": "R2C-03",
+   "pass": true,
+   "error": null,
+   "ms": 24153,
+   "prompt_tokens": 59,
+   "completion_tokens": 1224,
+   "tokens_per_sec": 50.68
+  },
+  {
+   "id": "HCOD-001",
+   "pass": true,
+   "error": null,
+   "ms": 34923,
+   "prompt_tokens": 62,
+   "completion_tokens": 1666,
+   "tokens_per_sec": 47.7
+  },
+  {
+   "id": "R5C-01",
+   "pass": true,
+   "error": null,
+   "ms": 5027,
+   "prompt_tokens": 50,
+   "completion_tokens": 315,
+   "tokens_per_sec": 62.66
+  },
+  {
+   "id": "R5C-02",
+   "pass": true,
+   "error": null,
+   "ms": 12746,
+   "prompt_tokens": 55,
+   "completion_tokens": 615,
+   "tokens_per_sec": 48.25
+  },
+  {
+   "id": "R7C-01",
+   "pass": true,
+   "error": null,
+   "ms": 5442,
+   "prompt_tokens": 60,
+   "completion_tokens": 295,
+   "tokens_per_sec": 54.21
+  },
+  {
+   "id": "R7C-02",
+   "pass": true,
+   "error": null,
+   "ms": 6122,
+   "prompt_tokens": 54,
+   "completion_tokens": 294,
+   "tokens_per_sec": 48.02
+  },
+  {
+   "id": "R2C-04",
+   "pass": true,
+   "error": null,
+   "ms": 32005,
+   "prompt_tokens": 49,
+   "completion_tokens": 1663,
+   "tokens_per_sec": 51.96
+  },
+  {
+   "id": "R9C-01",
+   "pass": true,
+   "error": null,
+   "ms": 1318,
+   "prompt_tokens": 93,
+   "completion_tokens": 85,
+   "tokens_per_sec": 64.49
+  },
+  {
+   "id": "R9C-02",
+   "pass": true,
+   "error": null,
+   "ms": 2110,
+   "prompt_tokens": 90,
+   "completion_tokens": 121,
+   "tokens_per_sec": 57.35
+  },
+  {
+   "id": "SPD-32000",
+   "pass": true,
+   "prompt_tokens": 24722,
+   "ms": 2189,
+   "prefill_tps": 11294
+  },
+  {
+   "id": "SPD-64000",
+   "pass": true,
+   "prompt_tokens": 49855,
+   "ms": 3117,
+   "prefill_tps": 15995
+  },
+  {
+   "id": "SPD-128000",
+   "pass": true,
+   "prompt_tokens": 100553,
+   "ms": 3119,
+   "prefill_tps": 32239
+  },
+  {
+   "id": "SPD-160000",
+   "pass": true,
+   "prompt_tokens": 125901,
+   "ms": 3816,
+   "prefill_tps": 32993
+  },
+  {
+   "id": "SPD-192000",
+   "pass": true,
+   "prompt_tokens": 151297,
+   "ms": 3717,
+   "prefill_tps": 40704
+  }
+ ]
+}

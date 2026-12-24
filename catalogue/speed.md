@@ -1,6 +1,6 @@
-# speed（核對日期：2026-12-22）
+# speed（核對日期：2026-12-24）
 
-數字全部來自本包 `results/` 的 JSON 重算與 2026-12-22 的 Mac 探針；公式：平均 tok/s = completion_tokens ÷ (total_ms/1000)（runner 摘要），中位數為逐題 `tokens_per_sec` 中位數。快取 caveat 見文末。
+數字全部來自本包 `results/` 的 JSON 重算、2026-12-22 的 Mac 探針與 2026-12-24 的 oMLX 0.8.8 重測探針；公式：平均 tok/s = completion_tokens ÷ (total_ms/1000)（runner 摘要），中位數為逐題 `tokens_per_sec` 中位數。快取 caveat 見文末。
 
 ## 本機探針（Mac M3 Ultra, oMLX 0.8.7, Nano oQ4e, 冷前綴、非串流）
 
@@ -13,6 +13,17 @@
 | decode 長文（1024 tokens） | 57.2 tok/s |
 
 同機對照：Qwen3.8 Flash-Next 冷 prefill 約 1,330 tok/s、decode 約 79–87 tok/s（2026-12-14 A/B，當時記載）。
+
+## Mac oMLX 重測（2026-12-24, oMLX 0.8.8, 同紀律模板）
+
+| 項目 | 實測 |
+|---|---|
+| prefill 15K（prompt 16,024） | 1,563 tok/s（TTFT 10.3 s，串流） |
+| prefill 62K（prompt 66,144） | 1,964 tok/s（TTFT 33.7 s，串流） |
+| decode 串流探測（1024 tokens） | 96.5 tok/s |
+| 困難卷 v1.3 模板版重測 | **87/100**（ability 72/84、code 10/11、speed 5/5；總時間 771.1 s、prompt 520,745、completion 27,981、平均 36.29 tok/s、逐題中位數 48.8 tok/s） |
+
+與 12-22 模板版（89/100、528.7 s）差 2 題屬單跑抖動；探針變快但全卷牆鐘較慢，口徑不同（探針為同前綴串流、全卷含逐題成本與判分），不可直接相減。code 首跑 0/11 為判分映像缺失誤殺，補拉映像後子集重跑 10/11（見 MS-012）。原始 JSON 見 `results/mac-omlx-v13-tpl-20261224.json` 與 `results/mac-omlx-v13-tpl-code11-20261224.json`。
 
 ## Runner 摘要重算（Mac oMLX，pass@1）
 

@@ -1,4 +1,4 @@
-# 坑速查（核對日期：2026-12-22）
+# 坑速查（核對日期：2026-12-24）
 
 | ID | 主題／來源層 | 容易誤判的地方 | 建議處理與驗證 |
 |---|---|---|---|
@@ -14,6 +14,7 @@
 | MS-010 | 模板注入範圍；本專案設計 | 以為規則注入會改變純文字行為 | v1 只在有 tools 的請求注入，純文字路徑與原生模板逐字相同；驗：三情境渲染測試（無 system＋tools、有 system＋tools、無 tools） |
 
 | MS-011 | Basalt 模板來源；本專案（5096 實測） | 以為在 `.basalt` pack 尾端追加 `tokenizer/chat_template.jinja` 區段就能換模板 | mistral5 的模板是引擎 renderer 硬編碼（`uses_template_source=False`），pack 區段被忽略（工具題 prompt 不變是驗證訊號）；要加規則只能 patch `serve/models/mistral5.py` 的 renderer 並在 system 區注入，先備份再改；驗：工具題 prompt_tokens 應增加約 170、純文字題不變（34 保持） |
+| MS-012 | 判分環境；本專案（2026-12-24 重測） | 程式題 11 題全敗就判定模型退步 | 症狀：error 皆為 `Candidate rejected or failed`——grade-code 需要本機既有映像 `node:24.18.0-bookworm`（不自動 pull），缺映像時 11 題全自動敗；先 `docker pull` 補映像再用 ONLY_IDS 只重跑 code 子集（2026-12-24 實測 10/11 通過即證環境問題）；驗：重跑前先 `docker image inspect node:24.18.0-bookworm` |
 
 ## 使用這份表的限制
 

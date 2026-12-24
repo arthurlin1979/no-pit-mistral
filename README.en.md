@@ -1,6 +1,6 @@
 # no-pit-mistral: Mistral 5 Nano measured locally — templates, scores, pitfalls
 
-Checked: 2026-12-22 | [中文版](README.md)
+Checked: 2026-12-24 | [中文版](README.md)
 
 One-line positioning: can Mistral 5 Nano (NemoChonk 95B-A7B) serve as a local workhorse? This package collects our Mac oMLX measurements — double test suites, a discipline-template A/B, speed probes, and Basalt route research — as reproducible documentation.
 
@@ -42,6 +42,8 @@ Hard-suite ability 57/84 → 74/84, code 9/11 → 10/11; per-question diff: 18 f
 
 Basalt route (5096, RTX 5090, samurai-hps uncensored pack, measured 2026-12-22): native template easy 100 / hard 70; with the same discipline rules injected via an **engine renderer patch** (pack template sections are ignored for mistral5 — see PITFALLS MS-011), hard suite **86/100** (17 flips, 1 regression), speeds unchanged (62K prefill ≈5.1 s, decode ≈240 tok/s). See `catalogue/speed.md` and the OB report `2026-12-22-nano-basalt-100test.md`.
 
+Retest (2026-12-24, same discipline template, oMLX 0.8.8): hard suite **87/100** (ability 72/84, code 10/11, speed 5/5) vs 89 on 2026-12-22 — within single-run jitter, no measurable intelligence gain. Probes got faster (prefill 1,563 tok/s @15K, 1,964 @62K; streaming decode 96.5 tok/s), while full-suite wall time was 771 s (see `catalogue/speed.md`; probe and suite scopes differ). Note: the first suite run scored code 0/11 because the grading Docker image was missing locally; after pulling it, the code subset reran 10/11 (see PITFALLS MS-012).
+
 Reference (same suites, see no-pit-llm-test-100): Qwen DQ8+v9 easy 104 / hard 94 (merged best), Muse Ember easy 102 / hard 71.
 
 ## Known limitations
@@ -67,4 +69,4 @@ Documentation and template code in this package are MIT (see [LICENSE](LICENSE))
 - Historical numbers are records from their time and conditions; keep timestamps attached when citing them.
 - Siblings: [no-pit-qwen38](https://github.com/arthurlin1979/no-pit-qwen38) (Qwen template engineering), [no-pit-llm-test-100](https://github.com/arthurlin1979/no-pit-llm-test-100) (suites and scoring).
 
-Last updated: 2026-12-22
+Last updated: 2026-12-24

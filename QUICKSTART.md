@@ -1,6 +1,6 @@
-# QUICKSTART（核對日期：2026-12-22）
+# QUICKSTART（核對日期：2026-12-24）
 
-Mac oMLX 路徑最小步驟（本包實測環境：M3 Ultra 512GB、oMLX 0.8.7）。Basalt 路徑見下方「Basalt 路線（待測）」。
+Mac oMLX 路徑最小步驟（本包實測環境：M3 Ultra 512GB、oMLX 0.8.7 初測／0.8.8 重測）。Basalt 路徑見下方「Basalt 路線（已測）」。
 
 ## 1. 準備權重（58.47 GB，本包不含）
 
@@ -38,7 +38,7 @@ curl -X PUT -H "Authorization: Bearer <oMLX API key>" -H 'Content-Type: applicat
 1. `tokenizer_config.json` 的 `chat_template` key（oMLX 實際讀取處）。
 2. 同步覆寫 `chat_template.jinja` 檔（保持兩份一致，避免其他工具讀到舊版）。
 
-改完先做渲染與單題 smoke（數學題＋工具呼叫各一發），確認 `[TOOL_CALLS]` 仍能被解析，再跑測試。
+改完先做渲染與單題 smoke（數學題＋工具呼叫各一發），確認 `[TOOL_CALLS]` 仍能被解析，再跑測試。模板存放在模型目錄（不在 App bundle），oMLX 升級不會覆蓋它（0.8.7→0.8.8 已驗證：優化版仍為 5717 bytes）；升級後仍要驗一次大小與 smoke，規則消失時先查兩處來源是否同步。
 
 ## 5. 載入與探針
 
@@ -51,14 +51,14 @@ curl -X POST -H "Authorization: Bearer <oMLX API key>" \
 
 ## 6. 跑雙卷
 
-使用同系列 [no-pit-llm-test-100](https://github.com/arthurlin1979/no-pit-llm-test-100) 的 runner（金鑰只放 `BENCH_API_KEY`，不要寫進檔案）。失敗題重測用 `ONLY_IDS` 子集模式；合併最佳口徑與 caveat 見 `catalogue/speed.md`。
+使用同系列 [no-pit-llm-test-100](https://github.com/arthurlin1979/no-pit-llm-test-100) 的 runner（金鑰只放 `BENCH_API_KEY`，不要寫進檔案）。跑 code 判分前先確認本機有判分映像 `node:24.18.0-bookworm`（缺映像會讓 code 11 題全敗為誤判，先 `docker pull` 再跑，見 PITFALLS MS-012）。失敗題重測用 `ONLY_IDS` 子集模式；合併最佳口徑與 caveat 見 `catalogue/speed.md`。
 
-## Basalt 路線（待測，數字為官方包 README）
+## Basalt 路線（已測，2026-12-22）
 
-- 官方包：`jesdga/Mistral-5-Nano-Preview-Basalt` 的 `Mistral-5-Nano-Preview-MXFP4.basalt`（59.2 GB），需 Basalt ≥0.9.0。
-- 破解（消融）包：`samurai-hps/NemoChonk-Nano-95B-A7B-Uncensored-MXFP4-Basalt`、`L3Digital/NemoChonk-Nano-95B-A7B-Heretic-Basalt`（見 SOURCES）。
+- 官方包：`jesdga/Mistral-5-Nano-Preview-MXFP4.basalt`（59.2 GB），需 Basalt ≥0.9.0。
+- 破解（消融）包：`samurai-hps/NemoChonk-Nano-95B-A7B-Uncensored-MXFP4-Basalt`（本工作區實測過這支）、`L3Digital/NemoChonk-Nano-95B-A7B-Heretic-Basalt`（見 SOURCES）。
+- 5096（RTX 5090）實測：原生簡單 100/105、困難 70/100；紀律規則以引擎 renderer patch 注入後困難 **86/100**（見 PITFALLS MS-011 與 `reports/2026-12-22-nano-basalt-100test.md`）。5096 上的包已於 2026-12-24 備份至備份機後刪除，需要時拷回。
 - 啟動範例：`basalt serve <pack.basalt> --vision dynamic`，context 依部署需求設定（本工作區對齊 512K）。
-- 本包撰寫時 Basalt 包尚在下載／待測階段，未寫入實測分數；有結果後補進 `catalogue/speed.md` 與 records。
 
 ## 使用這份表的限制
 
